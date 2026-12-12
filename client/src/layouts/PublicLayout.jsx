@@ -1,14 +1,14 @@
-import { Link, NavLink, Outlet } from 'react-router-dom';
-import Logo from '../components/ui/Logo.jsx';
-import { LinkButton } from '../components/ui/Button.jsx';
-import ApiStatusBadge from '../components/common/ApiStatusBadge.jsx';
-import { useAuthStore } from '../store/authStore.js';
-import { cn } from '../utils/cn.js';
+import { Link, NavLink, Outlet } from "react-router-dom";
+import Logo from "../components/ui/Logo.jsx";
+import { LinkButton } from "../components/ui/Button.jsx";
+import ApiStatusBadge from "../components/common/ApiStatusBadge.jsx";
+import { useAuthStore } from "../store/authStore.js";
+import { cn } from "../utils/cn.js";
 
 const navLink = ({ isActive }) =>
   cn(
-    'rounded-md px-3 py-2 text-sm font-medium transition-colors',
-    isActive ? 'text-primary-700' : 'text-ink-600 hover:text-ink-900',
+    "rounded-md px-3 py-2 text-sm font-medium transition-colors",
+    isActive ? "text-primary-700" : "text-ink-600 hover:text-ink-900",
   );
 
 export default function PublicLayout() {
@@ -22,7 +22,10 @@ export default function PublicLayout() {
             <Logo />
           </Link>
 
-          <nav aria-label="Primary" className="hidden items-center gap-1 md:flex">
+          <nav
+            aria-label="Primary"
+            className="hidden items-center gap-1 md:flex"
+          >
             <NavLink to="/tests" className={navLink}>
               Tests
             </NavLink>
@@ -32,11 +35,11 @@ export default function PublicLayout() {
           </nav>
 
           <div className="flex min-h-8 items-center gap-2">
-            {status === 'authenticated' ? (
+            {status === "authenticated" ? (
               <LinkButton to="/dashboard" size="sm">
                 Go to dashboard
               </LinkButton>
-            ) : status !== 'loading' ? (
+            ) : status !== "loading" ? (
               <>
                 <LinkButton to="/login" variant="ghost" size="sm">
                   Log in
@@ -59,7 +62,8 @@ export default function PublicLayout() {
           <div>
             <Logo className="text-base text-ink-900" />
             <p className="mt-2 max-w-md">
-              An independent practice platform. Not affiliated with or endorsed by the institutes that organise GATE.
+              An independent practice platform. Not affiliated with or endorsed
+              by the institutes that organise GATE.
             </p>
           </div>
           <ApiStatusBadge />
@@ -68,7 +72,7 @@ export default function PublicLayout() {
           <div className="mx-auto flex max-w-6xl flex-col gap-1 px-4 py-4 text-xs text-ink-500 sm:px-6 sm:flex-row sm:items-center sm:justify-between">
             <p>&copy; 2026 PrepGate. All rights reserved.</p>
             <p>
-              Built with care by{' '}
+              Built by{" "}
               <a
                 href="https://kall0l.me"
                 target="_blank"
@@ -76,6 +80,15 @@ export default function PublicLayout() {
                 className="rounded-sm font-medium text-ink-600 underline-offset-2 transition-colors hover:text-primary-700 hover:underline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary-600"
               >
                 Kallol
+              </a>{" "}
+              <strong>and</strong>{" "}
+              <a
+                href="https://kashak.me"
+                target="_blank"
+                rel="noopener noreferrer"
+                className="rounded-sm font-medium text-ink-600 underline-offset-2 transition-colors hover:text-primary-700 hover:underline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary-600"
+              >
+                Kashak
               </a>
             </p>
           </div>
