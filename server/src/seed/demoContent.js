@@ -246,15 +246,34 @@ export function flattenDemoContent() {
   );
 }
 
+const GA = 'General Aptitude';
+const CS_SECTION = 'Computer Science and Information Technology';
 const DEMO_NOTE = 'Generated sample content for development and practice. Not an official GATE paper and not made of previous-year questions.';
 
 /**
  * Pure description of the demo tests. Questions are referenced as { subject, position } and resolved
  * to real database ids by seedDemoContent.js.
- *   12 subject-wise tests and 12 topic-wise tests (practice).
+ *   2 full mocks (competitive), 12 subject-wise tests and 12 topic-wise tests (practice).
  */
 export function buildTestPlans() {
+  const subjects = DEMO_CONTENT.map((s) => s.subject);
+  const csSubjects = subjects.filter((s) => s !== GA);
   const plans = [];
+
+  // Mock 1 takes positions 0, 2, 4 of every subject; mock 2 takes 1, 3, 5. They never share a question.
+  [[1, [0, 2, 4]], [2, [1, 3, 5]]].forEach(([n, positions]) => {
+    plans.push({
+      title: `Demo Full Mock ${n} (practice content)`,
+      description: `${DEMO_NOTE} A shortened mock: 36 questions in 120 minutes.`,
+      kind: 'mock',
+      mode: 'competitive',
+      durationMinutes: 120,
+      sections: [
+        { name: GA, items: positions.map((position) => ({ subject: GA, position })) },
+        { name: CS_SECTION, items: csSubjects.flatMap((subject) => positions.map((position) => ({ subject, position }))) },
+      ],
+    });
+  });
 
   for (const s of DEMO_CONTENT) {
     const count = s.topics.reduce((n, t) => n + t.questions.length, 0);

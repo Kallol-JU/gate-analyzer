@@ -3,6 +3,8 @@ export const NAV_ITEMS = [
   { label: 'Dashboard', to: '/dashboard', icon: 'home' },
   { label: 'Tests', to: '/tests', icon: 'clipboard' },
   { label: 'History', to: '/history', icon: 'history' },
+  { label: 'Topper Interviews', icon: 'mic' },
+  { label: '1:1 Topper Calls', icon: 'phone' },
 ];
 
 // Shown only to administrators.

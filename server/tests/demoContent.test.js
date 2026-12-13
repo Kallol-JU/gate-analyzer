@@ -50,11 +50,11 @@ test('MSQ has several correct options and NAT has a range', () => {
   for (const q of all.filter((x) => x.type === 'NAT')) assert.ok(q.natAnswer.min <= q.natAnswer.max);
 });
 
-test('24 test plans: 12 subject tests, 12 topic tests, all valid and publishable', () => {
+test('26 test plans: 2 mocks, 12 subject tests, 12 topic tests, all valid and publishable', () => {
   const plans = buildTestPlans();
-  assert.equal(plans.length, 24);
-  assert.equal(new Set(plans.map((p) => `${p.kind}|${p.title}`)).size, 24);
-  assert.deepEqual(['mock', 'subject', 'topic'].map((k) => plans.filter((p) => p.kind === k).length), [0, 12, 12]);
+  assert.equal(plans.length, 26);
+  assert.equal(new Set(plans.map((p) => `${p.kind}|${p.title}`)).size, 26);
+  assert.deepEqual(['mock', 'subject', 'topic'].map((k) => plans.filter((p) => p.kind === k).length), [2, 12, 12]);
 
   // Stand-in database: every demo question is published and public, ids are "Subject|position".
   const info = new Map(all.map((q) => [`${q.subject}|${q.position}`, { _id: `${q.subject}|${q.position}`, type: q.type, marks: q.marks, subjectId: q.subject, topicId: `${q.subject}|${q.topic}`, status: 'published', visibility: 'public', source: 'ADMIN' }]));
@@ -68,6 +68,21 @@ test('24 test plans: 12 subject tests, 12 topic tests, all valid and publishable
     assert.deepEqual(validateTestConfig(config), [], p.title);
     assert.deepEqual(validatePublishable(config, [...info.values()]), [], p.title);
   }
+});
+
+test('mocks are 36 questions each, in two sections, with no question shared between them', () => {
+  const [m1, m2] = buildTestPlans().filter((p) => p.kind === 'mock');
+  const ids = (p) => p.sections.flatMap((s) => s.items.map((i) => `${i.subject}|${i.position}`));
+  for (const m of [m1, m2]) {
+    assert.equal(ids(m).length, 36);
+    assert.deepEqual(m.sections.map((s) => s.items.length), [3, 33]);
+    assert.equal(m.mode, 'competitive');
+  }
+  assert.equal(ids(m1).filter((id) => ids(m2).includes(id)).length, 0);
+  const byKey = new Map(all.map((q) => [`${q.subject}|${q.position}`, q]));
+  const d = computeDistribution(ids(m1).map((id) => ({ ...byKey.get(id), subjectId: byKey.get(id).subject })));
+  assert.equal(d.totalQuestions, 36);
+  assert.ok(d.distribution.byType.MCQ > 0 && d.distribution.byType.MSQ > 0 && d.distribution.byType.NAT > 0);
 });
 
 test('subject tests hold the subject\'s 6 questions; topic tests hold 3 questions of one topic', () => {

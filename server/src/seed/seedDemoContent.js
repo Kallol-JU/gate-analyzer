@@ -99,12 +99,6 @@ try {
   }
 
   // ---------- tests ----------
-  if (!DRY_RUN) {
-    await Test.deleteMany({
-      kind: 'mock',
-      title: { $in: ['Demo Full Mock 1 (practice content)', 'Demo Full Mock 2 (practice content)'] },
-    });
-  }
   for (const plan of buildTestPlans()) {
     if (await Test.exists({ title: plan.title, kind: plan.kind })) {
       stats.t.existing += 1;

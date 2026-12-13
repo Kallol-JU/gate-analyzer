@@ -54,9 +54,9 @@ const nat = (subject, topic, marks, statement, [min, max], explanation, { diffic
 });
 
 export const HARD_MOCK_TEST_META = {
-  title: 'GATE CSE Full-Length Mock 1',
+  title: 'GATE CSE Full-Length Hard Mock 1',
   description:
-    'Full-length GATE CSE mock paper: 65 questions, 100 marks, 180 minutes (15 marks General Aptitude + 85 marks Core CS across MCQ, MSQ, and NAT). Original high-difficulty questions.',
+    'Full-length GATE CSE hard-level mock paper: 65 questions, 100 marks, 180 minutes (15 marks General Aptitude + 85 marks Core CS across MCQ, MSQ, and NAT). Original high-difficulty questions.',
   kind: 'mock',
   mode: 'competitive',
   durationMinutes: 180,

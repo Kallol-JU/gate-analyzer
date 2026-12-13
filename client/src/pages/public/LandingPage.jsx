@@ -1,3 +1,4 @@
+import Badge from '../../components/ui/Badge.jsx';
 import { LinkButton } from '../../components/ui/Button.jsx';
 import Icon from '../../components/ui/Icon.jsx';
 import HeroExamIllustration from '../../features/landing/HeroExamIllustration.jsx';
@@ -181,6 +182,59 @@ export default function LandingPage() {
               </li>
             ))}
           </ol>
+        </div>
+      </section>
+
+      {/* Coming after GATE 2027 */}
+      <section className="border-t border-ink-200 bg-white">
+        <div className="mx-auto max-w-6xl px-4 py-14 sm:px-6 sm:py-16">
+          <div className="flex flex-col justify-between gap-4 sm:flex-row sm:items-end">
+            <div>
+              <p className="text-xs font-bold uppercase tracking-[0.18em] text-primary-700">Coming after GATE 2027</p>
+              <h2 className="mt-3 font-serif text-3xl font-semibold text-ink-900 sm:text-4xl">
+                Learn directly from the toppers.
+              </h2>
+            </div>
+            <p className="max-w-sm text-sm leading-6 text-ink-500">
+              Both features unlock right after GATE 2027 so you can pair mock practice with real strategy.
+            </p>
+          </div>
+          <div className="mt-8 grid gap-5 md:grid-cols-2">
+            <div className="flex items-start gap-4 rounded-xl border border-ink-200 bg-ink-50/60 p-6">
+              <span className="grid size-10 shrink-0 place-items-center rounded-lg bg-white text-primary-700 ring-1 ring-ink-200">
+                <Icon name="mic" className="size-5" />
+              </span>
+              <div className="min-w-0 flex-1">
+                <div className="flex flex-wrap items-center gap-2">
+                  <h3 className="text-base font-semibold text-ink-900">Topper Interviews</h3>
+                  <Badge tone="neutral" className="gap-1">
+                    <Icon name="lock" className="size-3" />
+                    Coming soon
+                  </Badge>
+                </div>
+                <p className="mt-2 text-sm leading-6 text-ink-600">
+                  Candid breakdowns of how rankers handled full-length mocks, revision cycles, and exam-day pressure.
+                </p>
+              </div>
+            </div>
+            <div className="flex items-start gap-4 rounded-xl border border-ink-200 bg-ink-50/60 p-6">
+              <span className="grid size-10 shrink-0 place-items-center rounded-lg bg-white text-primary-700 ring-1 ring-ink-200">
+                <Icon name="phone" className="size-5" />
+              </span>
+              <div className="min-w-0 flex-1">
+                <div className="flex flex-wrap items-center gap-2">
+                  <h3 className="text-base font-semibold text-ink-900">1:1 Topper Calls</h3>
+                  <Badge tone="neutral" className="gap-1">
+                    <Icon name="lock" className="size-3" />
+                    Coming soon
+                  </Badge>
+                </div>
+                <p className="mt-2 text-sm leading-6 text-ink-600">
+                  Book a direct 1:1 call with a GATE topper to review your attempts and sharpen your strategy.
+                </p>
+              </div>
+            </div>
+          </div>
         </div>
       </section>
 
