@@ -1,7 +1,11 @@
+import { useState } from "react";
 import { Link, NavLink, Outlet } from "react-router-dom";
-import Logo from "../components/ui/Logo.jsx";
-import { LinkButton } from "../components/ui/Button.jsx";
 import ApiStatusBadge from "../components/common/ApiStatusBadge.jsx";
+import Gate2027TeaserModal from "../components/common/Gate2027TeaserModal.jsx";
+import Badge from "../components/ui/Badge.jsx";
+import { LinkButton } from "../components/ui/Button.jsx";
+import Icon from "../components/ui/Icon.jsx";
+import Logo from "../components/ui/Logo.jsx";
 import { useAuthStore } from "../store/authStore.js";
 import { cn } from "../utils/cn.js";
 
@@ -11,8 +15,20 @@ const navLink = ({ isActive }) =>
     isActive ? "text-primary-700" : "text-ink-600 hover:text-ink-900",
   );
 
+const LOCKED_NAV_ITEMS = [
+  {
+    label: "Topper Interviews",
+    title: "Topper Interviews — Coming after GATE 2027",
+  },
+  {
+    label: "1:1 Topper Calls",
+    title: "Book 1:1 Call with Toppers — Coming after GATE 2027",
+  },
+];
+
 export default function PublicLayout() {
   const status = useAuthStore((s) => s.status);
+  const [teaserOpen, setTeaserOpen] = useState(false);
 
   return (
     <div className="flex min-h-dvh flex-col bg-white">
@@ -32,6 +48,19 @@ export default function PublicLayout() {
             <NavLink to="/history" className={navLink}>
               My attempts
             </NavLink>
+            {LOCKED_NAV_ITEMS.map((item) => (
+              <button
+                key={item.label}
+                type="button"
+                title={item.title}
+                onClick={() => setTeaserOpen(true)}
+                className="inline-flex items-center gap-1.5 rounded-md px-3 py-2 text-sm font-medium text-ink-400 transition-colors hover:bg-ink-50 hover:text-ink-600"
+              >
+                <Icon name="lock" className="size-3.5" />
+                <span>{item.label}</span>
+                <Badge className="px-1.5 py-0 text-[10px]">Soon</Badge>
+              </button>
+            ))}
           </nav>
 
           <div className="flex min-h-8 items-center gap-2">
@@ -94,6 +123,11 @@ export default function PublicLayout() {
           </div>
         </div>
       </footer>
+
+      <Gate2027TeaserModal
+        open={teaserOpen}
+        onClose={() => setTeaserOpen(false)}
+      />
     </div>
   );
 }
