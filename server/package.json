@@ -20,7 +20,9 @@
     "build:tests": "node src/seed/buildTests.js",
     "content:expand": "node src/seed/generateBank.js --per-topic 5 --style ADVANCED --difficulty hard --max-total 300",
     "tests:build": "node src/seed/buildTests.js --mocks 10 --advanced-tests 5",
-    "seed:hard-mock": "node src/seed/seedHardMock.js"
+    "seed:hard-mock": "node src/seed/seedHardMock.js",
+    "seed:mocks-3-4": "node src/seed/seedMocks3And4.js",
+    "seed:mocks-5-6": "node src/seed/seedMocks5And6.js"
   },
   "dependencies": {
     "bcrypt": "^6.0.0",
