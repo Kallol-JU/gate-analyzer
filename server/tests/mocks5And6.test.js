@@ -76,6 +76,7 @@ for (const paper of PAPERS) {
         verificationStatus: 'verified',
         explanation: q.explanation,
       };
+      if (q.code !== undefined) assert.equal(typeof q.code, 'string', `code must be a string: ${q.statement}`);
       assert.deepEqual(validateQuestionRules(candidate), [], q.statement);
       const quality = evaluateQuestionQuality(candidate);
       assert.deepEqual(quality.errors, [], `${q.statement}: ${quality.errors.map((e) => e.message).join('; ')}`);

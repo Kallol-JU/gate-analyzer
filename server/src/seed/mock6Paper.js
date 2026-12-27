@@ -403,9 +403,7 @@ export const MOCK_6_QUESTIONS = [
     [14, 14],
     'Static `s` starts at `1` and persists across calls, left-shifting by 1 (multiplying by 2) on each call. The three calls return `2`, `4`, and `8`, so `total = 2 + 4 + 8 = 14`.',
     {
-      code: {
-        language: 'c',
-        source: `#include <stdio.h>
+      code: `#include <stdio.h>
 int nextVal(void) {
     static int s = 1;
     s = s << 1;
@@ -417,7 +415,6 @@ int main(void) {
     printf("%d", total);
     return 0;
 }`,
-      },
     },
   ),
   nat(

@@ -402,9 +402,7 @@ export const MOCK_5_QUESTIONS = [
     [13, 13],
     'Trace: `g(0)=1`, `g(1)=2`, `g(2)=g(1)+g(0)=3`, `g(3)=g(2)+g(1)=5`, `g(4)=g(3)+g(2)=8`, `g(5)=g(4)+g(3)=13`. Thus it prints `13`.',
     {
-      code: {
-        language: 'c',
-        source: `#include <stdio.h>
+      code: `#include <stdio.h>
 int g(int n) {
     if (n <= 1) return n + 1;
     return g(n - 1) + g(n - 2);
@@ -413,7 +411,6 @@ int main(void) {
     printf("%d", g(5));
     return 0;
 }`,
-      },
     },
   ),
   nat(
@@ -424,16 +421,13 @@ int main(void) {
     [50, 50],
     '`p` points to row 0 (`{10,20,30}`). `*(p + 1)` is row 1 (`{40,50,60}`), and `*(p + 1) + 1` points to `a[1][1]`, which is `50`.',
     {
-      code: {
-        language: 'c',
-        source: `#include <stdio.h>
+      code: `#include <stdio.h>
 int main(void) {
     int a[2][3] = {{10, 20, 30}, {40, 50, 60}};
     int (*p)[3] = a;
     printf("%d", *(*(p + 1) + 1));
     return 0;
 }`,
-      },
     },
   ),
   msq(
